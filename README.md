@@ -414,6 +414,13 @@ the committed `.golangci.yml`, `go tool -modfile=ci/tools/go.mod govulncheck ./.
 and `pre-commit run --all-files`. Run `pre-commit install` once per clone: it also
 installs a push hook that runs gitleaks over the commits being pushed.
 
-## License
+## Licenses
 
-BSD 3-Clause; see `LICENSE`.
+The files in this repository are under the [BSD 3-Clause license](LICENSE).
+
+The release binaries are statically linked Go programs that use only the Go
+standard library, which is under the BSD 3-Clause license and whose source is
+at [go.dev](https://go.dev/dl/); `go.mod` requires no other module. The
+`servers/*/Dockerfile` files only pin the upstream MCP server images the proxy
+is tested against: this repository neither builds nor publishes them, and each
+keeps its own license.
