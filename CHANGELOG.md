@@ -1,6 +1,7 @@
 # Changelog
 
 - 2026-12-05
+  - Every release binary is built from a clean tree: all but the first binary of each release carried a `+dirty` version stamp because the release wrote binaries into the untracked `dist/` (v0.1.0) and `build/` (v0.2.0-rc.1). Both are now ignored, and the release fails when a binary's build information does not show `vcs.modified=false`.
   - Each release binary is published in an archive, `mcp-allowlist-proxy-<version>-<os>-<arch>.tar.gz`, with the license texts it must carry: the repository's `LICENSE` and the Go standard library's, under `third_party/go/`. The bare `mcp-allowlist-proxy-<os>-<arch>` release files are gone. The release build checks and collects the texts with go-licenses v2.0.1, pinned in `ci/tools/go.mod`. Found internally from backlog item 713.
   - Continuous integration (CI) fails when a module linked into the macOS or Linux build carries a license not on `ci/allowed-licenses` (BSD 2-Clause, BSD 3-Clause, MIT, ISC, and Apache 2.0), and govulncheck also scans the go-licenses binary built from the CI tool module. Found internally from backlog item 713.
   - The README's Licenses section names the repository's license and the Go standard library's license, the only third-party code in the release binaries. Found internally from backlog item 712.

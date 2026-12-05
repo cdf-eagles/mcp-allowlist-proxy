@@ -1,6 +1,10 @@
 # Built binary (go build -o bin/...)
 /bin/
 
+# Release build output; untracked files would stamp the binaries +dirty
+/build/
+/dist/
+
 # Test binary, built with `go test -c`
 *.test
 

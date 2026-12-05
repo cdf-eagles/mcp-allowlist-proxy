@@ -105,6 +105,14 @@ jobs:
               -ldflags "-s -w -X main.version=${VERSION}" \
               -o "build/${PROJECT}-${os}-${arch}" ./cmd/mcp-allowlist-proxy
           done
+          # Go stamps a binary built from a tree with changed or untracked
+          # files as +dirty. build/ and dist/ are ignored, so each binary must
+          # carry vcs.modified=false.
+          for f in build/"${PROJECT}"-*; do
+            if ! go version -m "$f" | grep -q 'vcs.modified=false$'; then
+              echo "::error::${f} was not built from a clean tree"; exit 1
+            fi
+          done
 
       - name: Check the version the binary reports
         env:
