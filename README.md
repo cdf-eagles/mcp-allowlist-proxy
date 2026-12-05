@@ -65,19 +65,21 @@ a release binary reports its release (`mcp-allowlist-proxy -version`).
 
 Each release on the
 [releases page](https://github.com/cdf-eagles/mcp-allowlist-proxy/releases)
-holds a binary for macOS (`darwin-arm64`, `darwin-amd64`) and Linux
-(`linux-amd64`), a `SHA256SUMS` file, and a build provenance attestation for
-every binary. To check a download before running it, for example the macOS
-arm64 binary:
+holds an archive for macOS (`darwin-arm64`, `darwin-amd64`) and Linux
+(`linux-amd64`), `mcp-allowlist-proxy-<version>-<os>-<arch>.tar.gz`, holding
+the binary and its license texts, plus a `SHA256SUMS` file and a build
+provenance attestation for every archive. To check a download before
+unpacking it, for example the macOS arm64 archive of version 0.1.1:
 
 ```sh
-grep ' mcp-allowlist-proxy-darwin-arm64$' SHA256SUMS | shasum -a 256 -c
-gh attestation verify mcp-allowlist-proxy-darwin-arm64 --repo cdf-eagles/mcp-allowlist-proxy
+grep ' mcp-allowlist-proxy-0.1.1-darwin-arm64.tar.gz$' SHA256SUMS | shasum -a 256 -c
+gh attestation verify mcp-allowlist-proxy-0.1.1-darwin-arm64.tar.gz --repo cdf-eagles/mcp-allowlist-proxy
+tar -xzf mcp-allowlist-proxy-0.1.1-darwin-arm64.tar.gz
 ```
 
 The binaries are not notarized, so macOS refuses to start one that a web
 browser downloaded until its quarantine attribute is removed
-(`xattr -d com.apple.quarantine mcp-allowlist-proxy-darwin-arm64`);
+(`xattr -d com.apple.quarantine mcp-allowlist-proxy-0.1.1-darwin-arm64/mcp-allowlist-proxy`);
 `gh release download` sets no such attribute.
 
 Work is squash merged into `main` from `fix/`, `feat/`, `major/`, `build/`,
@@ -420,7 +422,13 @@ The files in this repository are under the [BSD 3-Clause license](LICENSE).
 
 The release binaries are statically linked Go programs that use only the Go
 standard library, which is under the BSD 3-Clause license and whose source is
-at [go.dev](https://go.dev/dl/); `go.mod` requires no other module. The
+at [go.dev](https://go.dev/dl/); `go.mod` requires no other module. Each
+release archive carries this repository's `LICENSE` and the Go standard
+library's (`third_party/go/LICENSE`), and would carry the `LICENSE` and
+`NOTICE` files of any module the binary linked. The release build collects
+them with [go-licenses](https://github.com/google/go-licenses), pinned in
+`ci/tools/go.mod`, and fails if a linked module's license is not on
+`ci/allowed-licenses`; CI runs the same check on every pull request. The
 `servers/*/Dockerfile` files only pin the upstream MCP server images the proxy
 is tested against: this repository neither builds nor publishes them, and each
 keeps its own license.
