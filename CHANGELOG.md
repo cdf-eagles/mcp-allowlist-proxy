@@ -1,5 +1,8 @@
 # Changelog
 
+- 2026-12-06
+  - CI steps that test a value hand it to `grep` as a here-string, or capture a command's output first, instead of piping it into `grep -q`: under `pipefail` an early-exiting `grep` can fail the writer and so the step (shellcheck SC2337, reported once Homebrew's shellcheck was upgraded).
+  - Continuous integration (CI) pins the Snyk command-line tool 1.1309.1 (by version and checksum) in place of 1.1308.4, the newest releases the CI runners can install. Found internally from backlog item 637.
 - 2026-12-05
   - Every release binary is built from a clean tree: all but the first binary of each release carried a `+dirty` version stamp because the release wrote binaries into the untracked `dist/` (v0.1.0) and `build/` (v0.2.0-rc.1). Both are now ignored, and the release fails when a binary's build information does not show `vcs.modified=false`.
   - Each release binary is published in an archive, `mcp-allowlist-proxy-<version>-<os>-<arch>.tar.gz`, with the license texts it must carry: the repository's `LICENSE` and the Go standard library's, under `third_party/go/`. The bare `mcp-allowlist-proxy-<os>-<arch>` release files are gone. The release build checks and collects the texts with go-licenses v2.0.1, pinned in `ci/tools/go.mod`. Found internally from backlog item 713.
