@@ -1,5 +1,7 @@
 # Changelog
 
+- 2026-12-11
+  - The `servers/uptime-kuma` pin moves from mcp-uptime-kuma 0.17.0 to 0.18.0, which keeps each monitor's maintenance flag current as maintenance windows change and leaves the tool definitions (`src/tools/`) untouched, so the allowlist and hidden list keep their entries and `tools.lock` its hashes. Found internally from backlog item 746.
 - 2026-12-06
   - CI steps that test a value hand it to `grep` as a here-string, or capture a command's output first, instead of piping it into `grep -q`: under `pipefail` an early-exiting `grep` can fail the writer and so the step (shellcheck SC2337, reported once Homebrew's shellcheck was upgraded).
   - Continuous integration (CI) pins the Snyk command-line tool 1.1309.1 (by version and checksum) in place of 1.1308.4, the newest releases the CI runners can install. Found internally from backlog item 637.

@@ -4,7 +4,8 @@
 # Every delete*, status-page change, and Docker-host change stays in the
 # Uptime Kuma interface. A tool missing from this file is hidden and refused,
 # so tools added upstream stay blocked until they are listed here.
-# Tool names checked against upstream v0.17.0 (src/tools/; reviewed 2026-11-21).
+# Tool names checked against upstream v0.17.0 (src/tools/; reviewed 2026-11-21),
+# and again at v0.18.0, which leaves src/tools/ unchanged (2026-12-11).
 # Added 2026-11-21 with 0.17.0: the read-only tools other than listAPIKeys and
 # listPM2Processes, updateTag, and testNotification (sends one real message
 # through a saved channel).
