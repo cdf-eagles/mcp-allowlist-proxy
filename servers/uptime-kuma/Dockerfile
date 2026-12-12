@@ -2,4 +2,4 @@
 # allowlist and hidden list were reviewed against, so Dependabot can propose
 # a bump and CI checks the tool list of exactly this image. Deploy the same
 # tag and digest.
-FROM docker.io/davidfuchs/mcp-uptime-kuma:0.17.0@sha256:fe43a154b3992281a1f05b8a383181697a34105e1bf03efe64f1855c2d0d91f5
+FROM docker.io/davidfuchs/mcp-uptime-kuma:0.18.0@sha256:387c5897313d07fadedf487cd8458e6aa21acd81823fdba79a9fa15b834ebae1

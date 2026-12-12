@@ -52,7 +52,7 @@ it, can see and call. It does not limit the **server**.
 
 ## Build
 
-Go 1.27.4 or later, no other dependencies:
+Go 1.27.5 or later, no other dependencies:
 
 ```sh
 go build -o bin/mcp-allowlist-proxy ./cmd/mcp-allowlist-proxy
@@ -191,7 +191,7 @@ lock, and the pin of the server they were reviewed against.
 
 For [mcp-uptime-kuma](https://github.com/DavidFuchs/mcp-uptime-kuma), run as
 its container image. `Dockerfile` is a pin, never built: it records
-`davidfuchs/mcp-uptime-kuma` **0.17.0** by tag and digest, which is the image
+`davidfuchs/mcp-uptime-kuma` **0.18.0** by tag and digest, which is the image
 CI checks the lists against and the one to deploy.
 
 The allowlist admits reading (monitors and their uptime, heartbeats,
