@@ -10,8 +10,8 @@ repository and are not repeated here.
   that enforces a tool allowlist. It must fail closed:
   anything it cannot read as one JSON object is dropped or refused, never
   passed through unexamined.
-- It limits the client, not the server; the README's threat model says so
-  and must stay accurate when behaviour changes.
+- It limits the client, not the server; `docs/threat-model.md` and its summary
+  in the README say so, and both must stay accurate when behavior changes.
 - Standard library only; no third-party Go modules. Builds use
   `CGO_ENABLED=0`; macOS (arm64 and amd64) is the target, Linux is built and
   tested in CI.
@@ -51,7 +51,7 @@ repository and are not repeated here.
 - Branches: `main` only; work branches are squash merged into `main` by pull
   request. Work branch prefixes are `fix/`, `feat/`, `major/`, `build/`, and
   `ignore/`; the prefix sets the next release's version bump (patch, minor,
-  major; `build/` and `ignore/` none), as `CONTRIBUTING.md` describes.
+  major; `build/` and `ignore/` none), as `RELEASES.md` describes.
 - Releases: `.github/workflows/release.yaml` builds the binaries from a
   signed `vX.Y.Z-rc.N` tag on `main`, with the version set by `-ldflags`,
   and a signed `vX.Y.Z` tag on the same commit republishes the candidate's

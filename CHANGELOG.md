@@ -1,5 +1,8 @@
 # Changelog
 
+- 2026-12-23
+  - The README is shorter: usage, the full threat model, and the allowlist files move to `docs/`, each server's section to `servers/<name>/README.md`, and the release steps to `RELEASES.md`; continuous integration (CI) and the checks to run are in `CONTRIBUTING.md`. The documentation now names `createNotification` instead of `addNotification`, and a release that exists in the verification example. Found internally from backlog item 847.
+  - The README shows badges for the Release workflow, the latest release, the SonarCloud quality gate, and test coverage. Found internally from backlog item 847.
 - 2026-12-12
   - The proxy is built and tested with Go 1.27.5 (`go.mod`, the CI tool module, and the golangci-lint hook) in place of 1.27.4, whose standard library govulncheck reports as affected by four fixed vulnerabilities the proxy reaches, in `net/http` (among them GO-2026-7051 and GO-2026-7049) and `encoding/json` (GO-2026-7038). The README's minimum Go is 1.27.5. Found internally from backlog item 746.
 - 2026-12-11

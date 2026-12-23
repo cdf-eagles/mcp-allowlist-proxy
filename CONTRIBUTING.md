@@ -1,45 +1,72 @@
 # Contributing
 
-## Local setup
+Pull requests are squash merged into `main`. The branch prefix sets the
+[next version](RELEASES.md#versions).
 
-Go (the version in `go.mod`), `jq`, `gitleaks`, and the Python tools in
-`ci/requirements.txt`, then the Git hooks:
+## Setup
 
-* `python3 -m venv .venv`
-* `.venv/bin/pip install -r ci/requirements.txt`
-* `PATH="$PWD/.venv/bin:$PATH" pre-commit install`
+Install Go (the version in `go.mod`), golangci-lint (built with that version),
+`jq` 1.7 or later, and `gitleaks`, then:
 
-The gates to pass before committing are in the README's Development section.
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r ci/requirements.txt
+export PATH="$PWD/.venv/bin:$PATH"
+pre-commit install
+```
 
-## Branches
+`pre-commit install` also adds a push hook that scans the pushed commits for
+secrets with gitleaks.
 
-Work goes to `main` only through squash-merged pull requests. The branch
-prefix decides the next release's version bump:
+## Checks
 
-* `major/`: a major release, for a change that breaks how the proxy is run or
-  configured. Its `CHANGELOG.md` item says what a user must change.
-* `feat/`: a minor release, for new behaviour or a new server.
-* `fix/`: a patch release, for a defect fix.
-* `build/` and `ignore/`: no bump, for CI, documentation, and tooling; the
-  change ships with the next release. Dependabot's branches do not bump
-  either.
+```sh
+go test -race -coverprofile=coverage.out ./...
+go tool cover -func=coverage.out | tail -n 1
+GOOS=linux golangci-lint run ./...
+GOOS=darwin golangci-lint run ./...
+go tool -modfile=ci/tools/go.mod govulncheck ./...
+shellcheck -s sh scripts/*.sh
+yamllint --strict .
+go build -o bin/mcp-allowlist-proxy ./cmd/mcp-allowlist-proxy
+sh scripts/test-check-server-tools.sh bin/mcp-allowlist-proxy
+pre-commit run --all-files
+```
 
-## Cutting a release
+The total test coverage, which the second command prints, must be at least 90 percent.
 
-1. On an up-to-date `main`, run `sh scripts/next-version.sh`. It needs the
-   GitHub CLI (`gh`) to read the squash-merged pull requests, and exits 1
-   when no `fix/`, `feat/`, or `major/` pull request has merged since the
-   last release.
-2. Run the signed `git tag -s vX.Y.Z-rc.N` and `git push` commands it prints.
-   The Release workflow refuses a tag that is not annotated, not
-   verified-signed, or not on `main`, then publishes a pre-release.
-3. Prove the release candidate: download a binary, check it with
-   `SHA256SUMS` and `gh attestation verify` (see the README's Releases
-   section), and confirm `-version` prints `X.Y.Z`.
-4. Run the signed `git tag -s vX.Y.Z` and `git push` commands it printed for
-   the promotion. The workflow publishes the release candidate's own files as
-   the release, after checking their checksums and attestations.
+## Continuous integration
 
-A release tag cannot be moved or deleted. A release candidate that fails
-its proof is left as a pre-release, and the fix ships as `vX.Y.Z-rc.N+1`
-from a later `main` commit.
+Jobs of the continuous integration (CI) workflow, `.github/workflows/ci.yaml`,
+which runs on pull requests, on `main`, and weekly:
+
+| Job | Does |
+|---|---|
+| Lint | golangci-lint for Linux and macOS, shellcheck, yamllint, and the pre-commit hooks |
+| Secret scan | gitleaks over the checked-out commit's history |
+| Test and build | Tests with at least 90 percent coverage, govulncheck, linked modules' licenses against `ci/allowed-licenses`, and builds for macOS and Linux |
+| Server allowlists | Checks that each server image is pinned by tag and full digest, and each server's tools against its [lists](docs/allowlists.md). Images run with no network and no capabilities; the Snyk command-line tool runs on the runner with no token |
+| SonarCloud | Sends the analysis and test coverage, and fails when the quality gate does, which includes 80 percent coverage of new code. Runs on pushes to `main` and on this repository's own pull requests |
+| Snyk | Fails on a high or critical issue in `ci/requirements.txt`, a scan error, or a missing token |
+| Tool drift | Weekly; opens an issue when Go, Python, gitleaks, or the Snyk command-line tool is behind its latest release |
+
+### Tool versions
+
+| Tools | Pinned in | Updated by |
+|---|---|---|
+| Python tools | `ci/requirements.txt` | Dependabot |
+| actionlint, golangci-lint, and the other hooks | `.pre-commit-config.yaml` | Dependabot |
+| govulncheck and go-licenses | `ci/tools/go.mod`, a module apart from the proxy's build | Dependabot |
+| Actions, by commit | `.github/workflows` | Dependabot |
+| Go | `go.mod`, `ci/tools/go.mod`, and the golangci-lint hook | Hand |
+| gitleaks, the Snyk command-line tool, and Python | `.github/workflows/ci.yaml`, all but Python with a checksum | Hand |
+
+### Secrets
+
+- `SNYK_TOKEN` is both an Actions and a Dependabot secret, because Dependabot's
+  pull requests cannot read Actions secrets.
+- `AWS_SONARCLOUD_ROLE_ARN` is the Amazon Resource Name (ARN) of an Amazon Web
+  Services (AWS) role. The SonarCloud job assumes it with the run's OpenID Connect
+  (OIDC) token and reads the SonarCloud token from Systems Manager Parameter
+  Store. Dependabot and fork pull requests get no OIDC token and skip the job;
+  `main` is analyzed after their merge.
