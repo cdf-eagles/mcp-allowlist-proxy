@@ -6,7 +6,7 @@ Pull requests are squash merged into `main`. The branch prefix sets the
 ## Setup
 
 Install Go (the version in `go.mod`), golangci-lint (built with that version),
-`jq` 1.7 or later, and `gitleaks`, then:
+and `jq` 1.7 or later, then:
 
 ```sh
 python3 -m venv .venv
