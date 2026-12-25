@@ -9,6 +9,7 @@ Install Go (the version in `go.mod`), golangci-lint (built with that version),
 and `jq` 1.7 or later, then:
 
 ```sh
+export PIP_UPLOADED_PRIOR_TO=P7D
 python3 -m venv .venv
 .venv/bin/pip install -r ci/requirements.txt
 export PATH="$PWD/.venv/bin:$PATH"
@@ -60,6 +61,17 @@ which runs on pull requests, on `main`, and weekly:
 | Actions, by commit | `.github/workflows` | Dependabot |
 | Go | `go.mod`, `ci/tools/go.mod`, and the golangci-lint hook | Hand |
 | gitleaks, the Snyk command-line tool, and Python | `.github/workflows/ci.yaml`, all but Python with a checksum | Hand |
+
+### Package cooldown
+
+CI installs no Python package released less than seven days ago
+(`PIP_UPLOADED_PRIOR_TO` in `ci.yaml`), and Dependabot's version updates wait the
+same seven days.
+
+Its security updates do not wait, so CI fails on one for a Python package until
+the release is seven days old. To merge it sooner, push a commit to its branch
+that sets `PIP_UPLOADED_PRIOR_TO` to `P0D` in `ci.yaml`, and restore `P7D` once
+the release is seven days old.
 
 ### Secrets
 

@@ -1,5 +1,9 @@
 # Changelog
 
+- 2026-12-25
+  - Every job runs on GitHub's Ubuntu 26.04 image instead of Ubuntu 24.04, and the Tool drift call moves to v1.1.3, which does too. `.github/actionlint.yaml` declares the `ubuntu-26.04` label, which actionlint v1.7.12 does not know yet. Found internally from backlog item 664.
+  - Continuous integration (CI) installs no Python package released less than seven days ago, dependencies and those of pre-commit's Python hooks included, so a compromised release has a week to be found before CI runs it. Dependabot's version updates wait the same seven days, and `CONTRIBUTING.md` says how to merge a security update sooner. Found internally from backlog item 861.
+  - The release workflow's three `grep -q` checks read saved output instead of a pipe, because shellcheck 0.12 refuses the pipe (SC2337). They check the same things as before. Found internally from backlog item 664.
 - 2026-12-23
   - The README is shorter: usage, the full threat model, and the allowlist files move to `docs/`, each server's section to `servers/<name>/README.md`, and the release steps to `RELEASES.md`; continuous integration (CI) and the checks to run are in `CONTRIBUTING.md`. The documentation now names `createNotification` instead of `addNotification`, and a release that exists in the verification example. Found internally from backlog item 847.
   - The README shows badges for the Release workflow, the latest release, the SonarCloud quality gate, and test coverage. Found internally from backlog item 847.
