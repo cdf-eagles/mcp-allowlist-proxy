@@ -5,6 +5,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ["*"]
@@ -13,6 +15,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
 
   # One pull request per server image bump: the server allowlist check fails
   # until every new tool is added to allowlist.txt or hidden.txt.
@@ -20,11 +24,15 @@ updates:
     directory: /servers/uptime-kuma
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
 
   - package-ecosystem: gomod
     directory: /ci/tools
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       ci-go-tools:
         patterns: ["*"]
@@ -33,6 +41,8 @@ updates:
     directory: /ci
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       ci-python-tools:
         patterns: ["*"]
@@ -41,6 +51,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       pre-commit-hooks:
         patterns: ["*"]
