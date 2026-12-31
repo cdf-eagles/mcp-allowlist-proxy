@@ -56,7 +56,7 @@ which runs on pull requests, on `main`, and weekly:
 | Tools | Pinned in | Updated by |
 |---|---|---|
 | Python tools | `ci/requirements.txt` | Dependabot |
-| actionlint, golangci-lint, and the other hooks | `.pre-commit-config.yaml` | Dependabot |
+| arbitre, golangci-lint, and the other hooks | `.pre-commit-config.yaml` | Dependabot |
 | govulncheck and go-licenses | `ci/tools/go.mod`, a module apart from the proxy's build | Dependabot |
 | Actions, by commit | `.github/workflows` | Dependabot |
 | Go | `go.mod`, `ci/tools/go.mod`, and the golangci-lint hook | Hand |
