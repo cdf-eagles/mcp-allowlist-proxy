@@ -40,7 +40,7 @@ repository and are not repeated here.
 - `.github/workflows/ci.yaml` is mandatory and follows the vault's Repository
   and CI Standards: every gate runs once, gitleaks scans the full history on
   an unshallow clone (`--log-opts="HEAD"`), and workflow files are checked
-  by schema and actionlint. Actions are pinned to a commit SHA with the tag
+  by schema and arbitre. Actions are pinned to a commit SHA with the tag
   in a comment; tools and the runner image are pinned to a version. Tool
   versions live in `ci/requirements.txt`, `.pre-commit-config.yaml`, and
   `ci/tools/go.mod`, where Dependabot updates them; only a release download
